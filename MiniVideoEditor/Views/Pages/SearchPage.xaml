@@ -1,0 +1,34 @@
+<UserControl x:Class="MiniVideoEditor.Views.Pages.SearchPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="Сквозной поиск" Style="{StaticResource Heading}"/>
+                <TextBlock x:Name="TxtSummary" Style="{StaticResource Muted}" Margin="0,2,0,12" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Показать:" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CbKind" Width="190" SelectionChanged="CbKind_SelectionChanged"/>
+            </StackPanel>
+            <DataGrid x:Name="DgHits" Grid.Row="2" MouseDoubleClick="DgHits_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Тип" Binding="{Binding Kind}" Width="120"/>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Подробности" Binding="{Binding Info}" Width="2*"/>
+                    <DataGridTextColumn Header="Проект" Binding="{Binding ProjectName}" Width="1.5*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
+                <Button Content="Открыть" Click="BtnOpen_Click"/>
+                <TextBlock Text="Двойной щелчок по строке — переход к проекту" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

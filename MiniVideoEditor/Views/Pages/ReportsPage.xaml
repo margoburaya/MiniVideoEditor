@@ -1,0 +1,37 @@
+<UserControl x:Class="MiniVideoEditor.Views.Pages.ReportsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Отчёты" Style="{StaticResource Heading}" Margin="0,0,0,12"/>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Отчёт:" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CbReport" Width="220" SelectionChanged="CbReport_SelectionChanged" Margin="0,0,14,0"/>
+                <StackPanel x:Name="PnlProject" Orientation="Horizontal" Visibility="Collapsed">
+                    <TextBlock Text="Проект:" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="CbProject" Width="240" SelectionChanged="CbProject_SelectionChanged" Margin="0,0,14,0"/>
+                </StackPanel>
+                <TextBlock Text="Фильтр:" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/>
+                <TextBox x:Name="TxtFilter" Width="200" MaxLength="40" TextChanged="TxtFilter_TextChanged"/>
+            </StackPanel>
+
+            <DataGrid x:Name="DgReport" Grid.Row="2"/>
+
+            <Grid Grid.Row="3" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Обновить" Style="{StaticResource SecondaryButton}" Click="BtnRefresh_Click"/>
+                    <Button Content="Сохранить в CSV…" Style="{StaticResource SuccessButton}" Click="BtnSave_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="TxtCount" Style="{StaticResource Mono}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
