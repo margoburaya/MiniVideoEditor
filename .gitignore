@@ -1,0 +1,10 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+# Данные, создаваемые при работе программы
+**/Data/database.xml
+**/Backups/
+*.bad_*
