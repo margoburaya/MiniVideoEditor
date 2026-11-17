@@ -1,0 +1,84 @@
+<UserControl x:Class="MiniVideoEditor.Views.Pages.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock x:Name="TxtWelcome" Style="{StaticResource Heading}"/>
+                <TextBlock x:Name="TxtDate" Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="+ Новый проект" Style="{StaticResource SuccessButton}" Click="BtnNew_Click"/>
+                <Button Content="Все проекты" Click="BtnAll_Click"/>
+                <Button Content="Отчёты" Style="{StaticResource PurpleButton}" Margin="0" Click="BtnReports_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,14">
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock x:Name="KpiProjects" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Text="0"/>
+                    <TextBlock Text="Проектов" Style="{StaticResource Muted}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock x:Name="KpiTracks" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource SuccessBrush}" Text="0"/>
+                    <TextBlock Text="Дорожек" Style="{StaticResource Muted}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock x:Name="KpiEffects" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource Accent2Brush}" Text="0"/>
+                    <TextBlock Text="Эффектов" Style="{StaticResource Muted}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock x:Name="KpiExports" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource PeachBrush}" Text="0"/>
+                    <TextBlock Text="Экспортов" Style="{StaticResource Muted}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="KpiMinutes" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource WarnBrush}" Text="0"/>
+                    <TextBlock Text="Минут материала (сумма)" Style="{StaticResource Muted}"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="Последние проекты" Style="{StaticResource SubHeading}" VerticalAlignment="Center"/>
+                    <Button Content="Открыть в редакторе" HorizontalAlignment="Right" Margin="0" Click="BtnOpen_Click"/>
+                </Grid>
+                <DataGrid x:Name="DgRecent" Grid.Row="1" MouseDoubleClick="DgRecent_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Проект" Binding="{Binding Name}" Width="2*"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*"/>
+                        <DataGridTextColumn Header="Формат" Binding="{Binding Format}" Width="*"/>
+                        <DataGridTextColumn Header="Дорожек" Binding="{Binding TracksCount}" Width="80"/>
+                        <DataGridTextColumn Header="Эффектов" Binding="{Binding EffectsCount}" Width="90"/>
+                        <DataGridTextColumn Header="Длительность" Binding="{Binding DurationText}" SortMemberPath="DurationSec" Width="110"/>
+                        <DataGridTextColumn Header="Создан" Binding="{Binding CreatedAt, StringFormat='dd.MM.yyyy'}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
