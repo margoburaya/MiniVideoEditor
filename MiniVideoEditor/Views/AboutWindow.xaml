@@ -1,0 +1,60 @@
+<Window Style="{StaticResource WindowStyle}" x:Class="MiniVideoEditor.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:MiniVideoEditor.Controls"
+        Title="О программе" Height="680" Width="600" MinHeight="500" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid>
+        <ctl:AnimatedBackground/>
+        <Grid x:Name="Root" Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtName" Style="{StaticResource Heading}"/>
+                            <TextBlock x:Name="TxtDeveloper" FontSize="16" Margin="0,12,0,0"/>
+                            <TextBlock x:Name="TxtGroup" FontSize="16" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="TxtTech" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                            <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Text="Назначение: учебный мини-видеоредактор. Проекты состоят из дорожек (видео, аудио, титры), на дорожки накладываются эффекты; проект можно экспортировать (формируется план рендера) и получить отчёты."/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Цветовая схема" Style="{StaticResource SubHeading}"/>
+                            <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,10"
+                                       Text="Тёмная тема, как в профессиональных монтажных программах: не слепит при долгой работе и не искажает восприятие цвета кадра. Правило 60-30-10: ~60% — тёмная основа, ~30% — поверхности, ~10% — акценты."/>
+                            <UniformGrid Columns="2">
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource BaseBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#1E1E2E — основа окон"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource SurfaceBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#313244 — карточки, панели"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource TextBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#CDD6F4 — основной текст"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource MutedBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#A6ADC8 — подписи"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource AccentBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#89B4FA — главный акцент, видео"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource Accent2Brush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#CBA6F7 — эффекты"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource SuccessBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#A6E3A1 — успех, аудио, отчёты"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource PeachBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#FAB387 — титры"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource WarnBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#F9E2AF — предупреждения, бэкап"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,3"><Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource DangerBrush}"/><TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="#F38BA8 — удаление, ошибки"/></StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Шрифтовая пара" Style="{StaticResource SubHeading}"/>
+                            <TextBlock Text="Segoe UI — интерфейс и заголовки" FontFamily="{StaticResource UiFont}" FontSize="18" Margin="0,10,0,0"/>
+                            <TextBlock Text="Consolas — 00:03:20.5 · ID · параметры" FontFamily="{StaticResource MonoFont}" FontSize="16" Foreground="{StaticResource AccentBrush}" Margin="0,6,0,0"/>
+                            <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Text="Гуманистический гротеск (Segoe UI) хорошо читается на экране и содержит кириллицу, он есть в каждой Windows — ничего не нужно устанавливать. Моноширинный Consolas выравнивает цифры, поэтому им набраны таймкоды и технические значения, как в монтажных программах. Контраст двух начертаний (пропорциональный и моноширинный) разделяет «интерфейс» и «данные»."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            <Button Grid.Row="1" Content="Закрыть" Width="140" HorizontalAlignment="Center" Margin="0,12,0,0" IsCancel="True" Click="BtnClose_Click"/>
+        </Grid>
+    </Grid>
+</Window>
