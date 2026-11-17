@@ -1,0 +1,45 @@
+<Window Style="{StaticResource WindowStyle}" x:Class="MiniVideoEditor.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:MiniVideoEditor.Controls"
+        Title="Вход в систему" Height="640" Width="460" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen">
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <!-- «дыхание» логотипа -->
+                    <DoubleAnimation Storyboard.TargetName="LogoScale" Storyboard.TargetProperty="ScaleX" From="1" To="1.1"
+                                     Duration="0:0:1.4" AutoReverse="True" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="LogoScale" Storyboard.TargetProperty="ScaleY" From="1" To="1.1"
+                                     Duration="0:0:1.4" AutoReverse="True" RepeatBehavior="Forever"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+    <Grid x:Name="Root">
+        <ctl:AnimatedBackground/>
+        <Border x:Name="Card" Style="{StaticResource Card}" Width="340" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="28,26">
+            <StackPanel>
+                <Grid Width="64" Height="64" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform><ScaleTransform x:Name="LogoScale"/></Grid.RenderTransform>
+                    <Border CornerRadius="16" Background="{StaticResource AccentBrush}"/>
+                    <Path Data="M 25,18 L 25,46 L 47,32 Z" Fill="{StaticResource DarkTextBrush}"/>
+                </Grid>
+                <TextBlock Text="Мини-Видеоредактор" Style="{StaticResource Heading}" FontSize="22" HorizontalAlignment="Center" Margin="0,16,0,2"/>
+                <TextBlock Text="Дорожки · эффекты · экспорт" Style="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,0,0,24"/>
+
+                <TextBlock Text="Логин" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtLogin" MaxLength="30" Margin="0,0,0,14"/>
+                <TextBlock Text="Пароль" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <PasswordBox x:Name="TxtPassword" MaxLength="64" Margin="0,0,0,8"/>
+
+                <TextBlock x:Name="LblError" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,4,0,0"/>
+
+                <Button x:Name="BtnLogin" Content="Войти" IsDefault="True" Margin="0,18,0,0" Padding="16,10" Click="BtnLogin_Click"/>
+                <Button Content="О программе" Style="{StaticResource LinkButton}" HorizontalAlignment="Center" Margin="0,14,0,0" Click="BtnAbout_Click"/>
+                <TextBlock Style="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0"
+                           Text="Демо-доступ: admin / admin123 (администратор), user1 / user123 (пользователь)"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
