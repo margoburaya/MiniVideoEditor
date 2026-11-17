@@ -1,4 +1,4 @@
-namespace MiniVideoEditor
+﻿namespace MiniVideoEditor
 {
     /// <summary>Единое место для данных об авторе и версии (About, футер, отчёты).</summary>
     public static class AppInfo

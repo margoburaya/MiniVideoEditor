@@ -1,4 +1,4 @@
-<Window Style="{StaticResource WindowStyle}" x:Class="MiniVideoEditor.Views.ExportWindow"
+﻿<Window Style="{StaticResource WindowStyle}" x:Class="MiniVideoEditor.Views.ExportWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ctl="clr-namespace:MiniVideoEditor.Controls"

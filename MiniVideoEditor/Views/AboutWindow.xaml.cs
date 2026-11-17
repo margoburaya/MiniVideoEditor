@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using MiniVideoEditor.Services;
 
 namespace MiniVideoEditor.Views
