@@ -4,7 +4,7 @@
     public static class AppInfo
     {
         public const string Name = "Мини-Видеоредактор";
-        public const string Version = "2.0";
+        public const string Version = "2.1";
         public const string Developer = "Бурая Маргарита Андреевна";
         public const string Group = "22о";
         public const int Year = 2026;
