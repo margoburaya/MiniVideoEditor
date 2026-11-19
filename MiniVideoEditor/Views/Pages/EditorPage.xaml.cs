@@ -212,11 +212,12 @@ namespace MiniVideoEditor.Views.Pages
 
         // ---------------------------------------------------------------- эффекты
 
-        private List<FormField> EffectFields(EffectRow ef)
+        private List<FormField> EffectFields(EffectRow ef, TrackRow t)
         {
             return new List<FormField>
             {
-                new FormField { Key = "Type", Label = "Тип эффекта", Kind = FieldKind.Combo, Required = true, Options = Queries.TypeOptions(),
+                new FormField { Key = "Type", Label = "Тип эффекта", Kind = FieldKind.Combo, Required = true, Options = Queries.TypeOptions(t.Kind, ef != null ? ef.TypeId : 0),
+                    Hint = "Для дорожки типа «" + t.KindText + "» доступны эффекты категорий: " + Labels.CategoriesText(t.Kind) + ".",
                     Value = ef != null ? (object)ef.TypeId : null },
                 new FormField { Key = "Start", Label = "Начало (от начала дорожки), с", Kind = FieldKind.Number, Required = true, Min = 0, Max = 36000, Value = ef != null ? ef.StartSec : 0.0 },
                 new FormField { Key = "Duration", Label = "Длительность, с", Kind = FieldKind.Number, Required = true, Min = 0.1, Max = 36000, Value = ef != null ? ef.DurationSec : 3.0 },
@@ -230,6 +231,8 @@ namespace MiniVideoEditor.Views.Pages
         {
             return v =>
             {
+                if (!Queries.TypeAllowed(t.Kind, (int)v["Type"]))
+                    return "Этот эффект нельзя применить к дорожке типа «" + t.KindText + "». Доступные категории: " + Labels.CategoriesText(t.Kind) + ".";
                 double end = (double)v["Start"] + (double)v["Duration"];
                 if (end > t.DurationSec + 1e-9)
                     return "Эффект выходит за границы дорожки (длительность дорожки — " + t.DurationSec.ToString("0.#") + " с, эффект заканчивается на " + end.ToString("0.#") + " с).";
@@ -241,7 +244,7 @@ namespace MiniVideoEditor.Views.Pages
         {
             if (!NeedTrack()) return;
             var t = SelTrack;
-            var v = FormDialog.Show(Win, "Новый эффект", "Дорожка «" + t.Name + "»", EffectFields(null), EffectCheck(t), "Добавить");
+            var v = FormDialog.Show(Win, "Новый эффект", "Дорожка «" + t.Name + "»", EffectFields(null, t), EffectCheck(t), "Добавить");
             if (v == null) return;
             int typeId = (int)v["Type"];
             string prm = (string)v["Params"];
@@ -268,7 +271,7 @@ namespace MiniVideoEditor.Views.Pages
             var ef = DgEffects.SelectedItem as EffectRow;
             if (ef == null) { Ui.Info(Win, "Выберите эффект в таблице справа."); return; }
             var t = SelTrack;
-            var v = FormDialog.Show(Win, "Изменение эффекта", "Дорожка «" + t.Name + "»", EffectFields(ef), EffectCheck(t));
+            var v = FormDialog.Show(Win, "Изменение эффекта", "Дорожка «" + t.Name + "»", EffectFields(ef, t), EffectCheck(t));
             if (v == null) return;
             int typeId = (int)v["Type"];
             string prm = (string)v["Params"];

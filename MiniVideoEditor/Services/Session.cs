@@ -38,6 +38,19 @@ namespace MiniVideoEditor
             switch (k) { case "Video": return "Видео"; case "Audio": return "Аудио"; case "Text": return "Титры"; default: return k; }
         }
 
+        /// <summary>Категории эффектов, доступные для дорожки данного типа: звук — только аудио, видео — только видео и т.д.</summary>
+        public static string[] CategoriesFor(string kind)
+        {
+            switch (kind)
+            {
+                case "Audio": return new[] { "Аудио" };
+                case "Text": return new[] { "Текст", "Переход" };
+                default: return new[] { "Переход", "Фильтр", "Время" };
+            }
+        }
+
+        public static string CategoriesText(string kind) { return string.Join(", ", CategoriesFor(kind)); }
+
         public static readonly string[] Statuses = { "Черновик", "В работе", "Готов" };
         public static readonly string[] Resolutions = { "1280x720", "1920x1080", "2560x1440", "3840x2160" };
         public static readonly int[] FpsList = { 24, 25, 30, 60 };

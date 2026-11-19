@@ -157,6 +157,22 @@ namespace MiniVideoEditor.Data
                 .Select(r => new Option((int)r["Id"], (string)r["FullName"] + " (" + (string)r["Login"] + ")")).ToList();
         }
 
+        /// <summary>Типы эффектов, допустимые для дорожки указанного типа (null — все). includeId — оставить уже выбранный тип при редактировании.</summary>
+        public static List<Option> TypeOptions(string trackKind, int includeId = 0)
+        {
+            var allowed = Labels.CategoriesFor(trackKind);
+            return Rows(Db.EffectTypes)
+                .Where(r => allowed.Contains((string)r["Category"]) || (int)r["Id"] == includeId)
+                .OrderBy(r => (string)r["Category"]).ThenBy(r => (string)r["Name"])
+                .Select(r => new Option((int)r["Id"], (string)r["Name"] + " — " + (string)r["Category"])).ToList();
+        }
+
+        public static bool TypeAllowed(string trackKind, int typeId)
+        {
+            var t = Db.EffectTypes.Rows.Find(typeId);
+            return t != null && Labels.CategoriesFor(trackKind).Contains((string)t["Category"]);
+        }
+
         public static List<Option> TypeOptions()
         {
             return Rows(Db.EffectTypes).OrderBy(r => (string)r["Category"]).ThenBy(r => (string)r["Name"])
