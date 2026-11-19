@@ -27,7 +27,8 @@ namespace MiniVideoEditor.Data
             new[] { "Изменение скорости", "Время", "speed=1.5x" },
             new[] { "Громкость", "Аудио", "gain=+3dB" },
             new[] { "Эхо", "Аудио", "delay=250ms" },
-            new[] { "Шумоподавление", "Аудио", "threshold=-40dB" }
+            new[] { "Шумоподавление", "Аудио", "threshold=-40dB" },
+            new[] { "Наложение титров", "Текст", "font=Segoe UI;size=48" }
         };
 
         public static void Fill(DataSet ds)
@@ -112,7 +113,7 @@ namespace MiniVideoEditor.Data
         private static int PickType(string kind, Random rnd)
         {
             if (kind == "Audio") return 10 + rnd.Next(0, 3);          // Громкость, Эхо, Шумоподавление
-            if (kind == "Text") return 1 + rnd.Next(0, 3);             // переходы
+            if (kind == "Text") return rnd.Next(0, 2) == 0 ? 13 : 1 + rnd.Next(0, 3);   // титры или переход
             return 1 + rnd.Next(0, 9);                                  // переходы, фильтры, скорость
         }
 

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using MiniVideoEditor;
 using MiniVideoEditor.Data;
+using MiniVideoEditor.Models;
 
 class T {
   static int fails = 0;
@@ -18,6 +19,11 @@ class T {
     Ok(Db.Effects.Rows.Count >= 40, "effects: " + Db.Effects.Rows.Count);
     Ok(Db.Exports.Rows.Count == 24, "exports 24");
     Console.WriteLine("types=" + Db.EffectTypes.Rows.Count + " log=" + Db.ActionLog.Rows.Count);
+    // эффекты соответствуют типу дорожки (звук — только аудио и т.д.)
+    bool kindsOk = Db.Effects.AsEnumerable().All(e => Queries.TypeAllowed((string)Db.Tracks.Rows.Find((int)e["TrackId"])["Kind"], (int)e["TypeId"]));
+    Ok(kindsOk, "seed effects match track kinds");
+    Ok(Queries.TypeOptions("Audio").All(o => Queries.TypeAllowed("Audio", (int)o.Key)) && Queries.TypeOptions("Audio").Count == 3, "audio options: " + Queries.TypeOptions("Audio").Count);
+    Ok(Queries.TypeOptions("Video").Count == 9 && Queries.TypeOptions("Text").Count == 4, "video 9 / text 4");
     // reload from file
     int pc = Db.Projects.Rows.Count, ec = Db.Effects.Rows.Count;
     Db.Init();

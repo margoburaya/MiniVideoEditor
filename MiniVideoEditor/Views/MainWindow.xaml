@@ -40,16 +40,6 @@
                         <Button x:Name="NavAdmin" Content="Администрирование" Style="{StaticResource NavButton}" Click="NavAdmin_Click"/>
                     </StackPanel>
 
-                    <!-- сквозной поиск по всему приложению -->
-                    <Grid Grid.Column="2" Margin="18,0" VerticalAlignment="Center" MaxWidth="360">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TxtSearch" MaxLength="60" ToolTip="Сквозной поиск: проекты, дорожки, эффекты" KeyDown="TxtSearch_KeyDown"/>
-                        <Button Grid.Column="1" Content="Найти" Margin="8,0,0,0" Padding="14,7" Style="{StaticResource PurpleButton}" Click="BtnSearch_Click"/>
-                    </Grid>
-
                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                         <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
                             <TextBlock x:Name="TxtUser" FontWeight="SemiBold" HorizontalAlignment="Right"/>
@@ -62,8 +52,19 @@
             </Border>
 
             <!-- ============ «ХЛЕБНЫЕ КРОШКИ» ============ -->
-            <Border Grid.Row="1" Background="#B3181825" Padding="22,7">
-                <StackPanel x:Name="Crumbs" Orientation="Horizontal"/>
+            <Border Grid.Row="1" Background="#B3181825" Padding="22,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="Crumbs" Orientation="Horizontal" VerticalAlignment="Center"/>
+                    <!-- сквозной поиск по всему приложению: всегда виден, не зависит от ширины окна -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="16,0,0,0">
+                        <TextBox x:Name="TxtSearch" Width="280" MaxLength="60" Padding="8,4" ToolTip="Сквозной поиск: проекты, дорожки, эффекты" KeyDown="TxtSearch_KeyDown"/>
+                        <Button Content="Найти" Margin="8,0,0,0" Padding="14,5" Style="{StaticResource PurpleButton}" Click="BtnSearch_Click"/>
+                    </StackPanel>
+                </Grid>
             </Border>
 
             <!-- ============ ОБЛАСТЬ ЭКРАНОВ (с анимированными переходами) ============ -->
